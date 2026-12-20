@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f81f7'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='white' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='7.5' ry='17' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M15 32h34' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <linearGradient id="buffy-lens" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#c4b5fd" />
+          <stop offset="0.45" stop-color="#8b5cf6" />
+          <stop offset="1" stop-color="#22d3ee" />
+        </linearGradient>
+        <linearGradient id="buffy-spark" x1="22" y1="19" x2="34" y2="35" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="1" stop-color="#a5f3fc" />
+        </linearGradient>
+        <radialGradient id="buffy-halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28 27) rotate(90) scale(20)">
+          <stop stop-color="#8b5cf6" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <symbol id="i-buffy-mark" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="#0a0918" />
+        <rect x="2.9" y="2.9" width="58.2" height="58.2" rx="17.1" fill="none" stroke="url(#buffy-lens)" stroke-opacity="0.6" stroke-width="1.4" />
+        <circle cx="28" cy="27" r="20" fill="url(#buffy-halo)" />
+        <circle cx="28" cy="27" r="11.6" fill="none" stroke="url(#buffy-lens)" stroke-width="3.4" />
+        <path d="M37.4 36.4 46.6 45.6" stroke="url(#buffy-lens)" stroke-width="4.4" stroke-linecap="round" />
+        <path d="M28 20.6 29.9 25.1 34.4 27 29.9 28.9 28 33.4 26.1 28.9 21.6 27 26.1 25.1Z" fill="url(#buffy-spark)" />
+        <circle cx="46.5" cy="17.5" r="2.1" fill="#22d3ee" />
+        <circle cx="17" cy="46" r="1.5" fill="#c4b5fd" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 4v5h-5" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7" /><path d="M6 10v9h12v-9" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 10l5.8-.9z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+      <symbol id="i-shield-off" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z" /><path d="M5 5l14 14" /></symbol>
+      <symbol id="i-reader" viewBox="0 0 24 24"><path d="M4 6h16M4 10.5h16M4 15h10M4 19.5h7" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-bookmarks" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 8.5 6" /><path d="M12 7v5l3 2" /><path d="M20 3v5h-5" /></symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4" /><path d="M9 12h7M9 16h5" /></symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1.6" /><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" /></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M14 4.5v15" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11" /><path d="M7.5 11L12 15.5 16.5 11" /><path d="M5 20h14" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6" /><rect x="13" y="4" width="7" height="7" rx="1.6" /><rect x="4" y="13" width="7" height="7" rx="1.6" /><rect x="13" y="13" width="7" height="7" rx="1.6" /></symbol>
+      <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.2" /><rect x="12" y="11.5" width="6.5" height="5.5" rx="1.2" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M9 7V4.5h6V7" /><path d="M6.5 7l1 13h9l1-13" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14.5V19H5V6h4.5" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" /><path d="M12 7.5V12l3 1.8" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2" /><path d="M7 10h.01M11 10h.01M15 10h.01M17 14H7" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v12H5z" /><path d="M8 4v6h8V4" /><path d="M8 15h8" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><ellipse cx="12" cy="12" rx="3.6" ry="8.5" /><path d="M3.8 12h16.4" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.2 10.5V7.5a3.8 3.8 0 0 1 7.6 0v3" /></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5" /><path d="M7 12h3M8.5 10.5v3" /><circle cx="15.6" cy="10.9" r="0.9" /><circle cx="17.9" cy="13.4" r="0.9" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M8 3.5v4M16 3.5v4M4 10h16M8 13.5h2M13 13.5h2M8 16.5h2" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 4v5h-5" /></symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <!-- ============================ sidebar ============================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand" title="Browser">
+          <svg viewBox="0 0 64 64" class="brand-mark" aria-hidden="true">
+            <circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="3.5" />
+            <ellipse cx="32" cy="32" rx="8" ry="19" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M13 32h38" stroke="currentColor" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <div class="workspaces" id="workspaces" role="tablist" aria-label="Workspaces"></div>
+
+        <nav class="rail" id="rail" aria-label="Sidebar">
+          <button class="rail-button" data-panel="" data-action="home" title="Speed Dial (Alt+Home)">
+            <svg class="icon"><use href="#i-grid" /></svg><span class="rail-label">Speed Dial</span>
+          </button>
+          <button class="rail-button" data-panel="security" title="Security center">
+            <svg class="icon"><use href="#i-shield" /></svg><span class="rail-label">Security</span>
+          </button>
+          <button class="rail-button" data-panel="games" title="Games">
+            <svg class="icon"><use href="#i-gamepad" /></svg><span class="rail-label">Games</span>
+          </button>
+          <button class="rail-button" data-panel="releases" title="Game release calendar">
+            <svg class="icon"><use href="#i-calendar" /></svg><span class="rail-label">Releases</span>
+          </button>
+          <button class="rail-button" data-panel="bookmarks" title="Bookmarks">
+            <svg class="icon"><use href="#i-bookmarks" /></svg><span class="rail-label">Bookmarks</span>
+          </button>
+          <button class="rail-button" data-panel="history" title="History">
+            <svg class="icon"><use href="#i-history" /></svg><span class="rail-label">History</span>
+          </button>
+          <button class="rail-button" data-panel="notes" title="Notes">
+            <svg class="icon"><use href="#i-notes" /></svg><span class="rail-label">Notes</span>
+          </button>
+          <button class="rail-button" data-panel="feeds" title="RSS reader">
+            <svg class="icon"><use href="#i-rss" /></svg><span class="rail-label">Feeds</span>
+          </button>
+          <button class="rail-button" data-panel="webpanel" title="Web panel">
+            <svg class="icon"><use href="#i-panel" /></svg><span class="rail-label">Web panel</span>
+          </button>
+          <button class="rail-button" data-panel="downloads" title="Downloads">
+            <svg class="icon"><use href="#i-download" /></svg><span class="rail-label">Downloads</span>
+          </button>
+          <button class="rail-button" data-panel="settings" title="Settings">
+            <svg class="icon"><use href="#i-settings" /></svg><span class="rail-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button class="rail-button" id="new-workspace" title="New workspace">
+            <svg class="icon"><use href="#i-plus" /></svg><span class="rail-label">New workspace</span>
+          </button>
+          <button class="rail-button" id="sidebar-toggle" title="Collapse sidebar">
+            <svg class="icon"><use href="#i-back" /></svg>
+            <span class="rail-label">Collapse</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =========================== side panel ========================== -->
+      <section class="side-panel" id="side-panel" hidden>
+        <header class="side-panel-head">
+          <h2 id="panel-title">Panel</h2>
+          <button class="icon-button" id="side-panel-close" aria-label="Close panel">
+            <svg class="icon"><use href="#i-close" /></svg>
+          </button>
+        </header>
+
+        <div class="side-panel-body">
+          <div class="panel-view" data-view="security" hidden>
+            <div class="sec-hero" id="sec-hero">
+              <span class="sec-dot" id="sec-dot"></span>
+              <div class="sec-hero-text">
+                <strong id="sec-state">No site loaded</strong>
+                <p class="hint small" id="sec-host">Open a page to run the checks.</p>
+              </div>
+            </div>
+
+            <section class="sec-block">
+              <h3 class="sec-title">Connection</h3>
+              <div class="sec-list" id="sec-tls"></div>
+            </section>
+
+            <section class="sec-block">
+              <h3 class="sec-title">Site checks</h3>
+              <ul class="sec-checks" id="sec-checks"></ul>
+            </section>
+
+            <section class="sec-block">
+              <h3 class="sec-title">Permissions for this site</h3>
+              <div class="sec-perms" id="sec-perms"></div>
+              <p class="hint small">Everything is denied by default. Reload the page after changing a permission.</p>
+            </section>
+
+            <section class="sec-block">
+              <h3 class="sec-title">Shield</h3>
+              <p class="hint small" id="sec-shield">—</p>
+              <div class="panel-actions">
+                <button class="button small ghost" id="sec-refresh" type="button">Re-check page</button>
+              </div>
+            </section>
+
+            <p class="hint small">
+              Checks run on this server against the real site. The lock in the address bar always shows the
+              true connection state — an insecure page is never dressed up as secure.
+            </p>
+          </div>
+
+          <div class="panel-view" data-view="games" hidden>
+            <div class="game-grid" id="game-grid"></div>
+            <p class="hint small">Four games that run right here in the browser — no connection needed, scores are kept locally.</p>
+          </div>
+
+          <div class="panel-view" data-view="releases" hidden>
+            <div class="panel-actions">
+              <span class="hint small" id="releases-updated">Upcoming releases</span>
+              <button class="text-button" id="releases-refresh" type="button">Refresh</button>
+            </div>
+            <div class="release-filters" id="release-filters"></div>
+            <div class="release-list" id="release-list"></div>
+          </div>
+
+          <div class="panel-view" data-view="bookmarks" hidden>
+            <div class="panel-actions">
+              <button class="button small" id="bookmark-current">Bookmark current page</button>
+            </div>
+            <div class="list" id="bookmark-list"></div>
+          </div>
+
+          <div class="panel-view" data-view="history" hidden>
+            <div class="panel-actions">
+              <input class="input small" id="history-filter" placeholder="Search history" />
+              <button class="text-button danger" id="clear-history">Clear all</button>
+            </div>
+            <div class="list" id="history-list"></div>
+          </div>
+
+          <div class="panel-view" data-view="notes" hidden>
+            <form class="stack" id="note-form">
+              <textarea class="input" id="note-input" rows="3" placeholder="Write a note…"></textarea>
+              <button class="button small" type="submit">Save note</button>
+            </form>
+            <div class="list" id="note-list"></div>
+          </div>
+
+          <div class="panel-view" data-view="feeds" hidden>
+            <form class="stack" id="feed-form">
+              <input class="input" id="feed-input" placeholder="https://example.com/feed.xml" />
+              <button class="button small" type="submit">Add feed</button>
+            </form>
+            <div class="list" id="feed-list"></div>
+            <div id="feed-items" class="feed-items"></div>
+          </div>
+
+          <div class="panel-view" data-view="webpanel" hidden>
+            <form class="stack" id="webpanel-form">
+              <input class="input" id="webpanel-input" placeholder="Open any site in the sidebar" />
+              <button class="button small" type="submit">Open</button>
+            </form>
+            <p class="empty" id="webpanel-empty">Handy for chat, mail or music while you browse — the panel keeps its own page.</p>
+            <iframe
+              id="webpanel-frame"
+              class="webpanel-frame"
+              title="Web panel"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              allow="fullscreen; autoplay; picture-in-picture"
+              referrerpolicy="no-referrer"
+              hidden
+            ></iframe>
+          </div>
+
+          <div class="panel-view" data-view="downloads" hidden>
+            <div class="list" id="download-list"></div>
+          </div>
+
+          <div class="panel-view" data-view="settings" hidden>
+            <section class="setting">
+              <label class="setting-label" for="set-theme">Theme</label>
+              <select class="input" id="set-theme">
+                <option value="system">Match system</option>
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </section>
+            <section class="setting">
+              <label class="setting-label" for="set-engine">Search engine</label>
+              <select class="input" id="set-engine">
+                <option value="buffy">Buffy Search (built-in)</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+                <option value="startpage">Startpage</option>
+                <option value="wikipedia">Wikipedia</option>
+              </select>
+            </section>
+            <section class="setting">
+              <label class="setting-label" for="set-homepage">Homepage</label>
+              <input class="input" id="set-homepage" placeholder="start" />
+              <p class="hint small">Use <code>start</code> for the Speed Dial page.</p>
+            </section>
+            <section class="setting row-setting">
+              <div><span class="setting-label">Shield (ad and tracker block)</span><p class="hint small" id="shield-stat">0 requests blocked</p></div>
+              <label class="switch"><input type="checkbox" id="set-blocker" checked /><span></span></label>
+            </section>
+            <section class="setting row-setting">
+              <div><span class="setting-label">Snooze inactive tabs</span><p class="hint small">Frees memory after 10 minutes.</p></div>
+              <label class="switch"><input type="checkbox" id="set-hibernation" checked /><span></span></label>
+            </section>
+            <section class="setting row-setting">
+              <div><span class="setting-label">Show bookmarks bar</span><p class="hint small">A row of bookmarks under the toolbar.</p></div>
+              <label class="switch"><input type="checkbox" id="set-bookmarks-bar" /><span></span></label>
+            </section>
+            <section class="setting row-setting">
+              <div><span class="setting-label">Continue where you left off</span><p class="hint small">Restore tabs and workspaces on reload.</p></div>
+              <label class="switch"><input type="checkbox" id="set-restore" checked /><span></span></label>
+            </section>
+            <section class="setting">
+              <label class="setting-label" for="set-zoom">Default zoom</label>
+              <select class="input" id="set-zoom">
+                <option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option>
+                <option value="110">110%</option><option value="125">125%</option><option value="150">150%</option>
+              </select>
+            </section>
+            <section class="setting">
+              <button class="button danger small" id="clear-data">Clear browsing data</button>
+            </section>
+            <section class="setting about">
+              <span class="setting-label">About</span>
+              <p class="hint small">
+                A full browser shell in a tab: workspaces, Speed Dial, reader mode, RSS, notes, web panels and a
+                server-side proxy that strips frame restrictions.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== main ============================= -->
+      <main class="main">
+        <div class="tabstrip">
+          <div class="tabs" id="tabs"></div>
+          <button class="icon-button" id="new-tab" title="New tab (Ctrl+T)">
+            <svg class="icon"><use href="#i-plus" /></svg>
+          </button>
+          <button class="icon-button" id="tab-search" title="Search tabs (Ctrl+Shift+A)">
+            <svg class="icon"><use href="#i-chevron-down" /></svg>
+          </button>
+          <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="nav-buttons">
+            <button class="icon-button" id="back" title="Back (Alt+Left)" disabled><svg class="icon"><use href="#i-back" /></svg></button>
+            <button class="icon-button" id="forward" title="Forward (Alt+Right)" disabled><svg class="icon"><use href="#i-forward" /></svg></button>
+            <button class="icon-button" id="reload" title="Reload (Ctrl+R)"><svg class="icon"><use href="#i-reload" /></svg></button>
+            <button class="icon-button" id="home" title="Home"><svg class="icon"><use href="#i-home" /></svg></button>
+          </div>
+
+          <form class="address" id="nav-form" autocomplete="off">
+            <button type="button" class="lock" id="site-info" title="Site information">
+              <svg class="icon"><use href="#i-lock" /></svg>
+            </button>
+            <input id="address" type="text" spellcheck="false" placeholder="Search or enter address" aria-label="Address bar" />
+            <button type="button" class="address-action" id="star" title="Bookmark this page" aria-label="Bookmark">☆</button>
+          </form>
+
+          <div class="toolbar-actions">
+            <button class="icon-button" id="shield" title="Shield: ads and trackers blocked" data-on="true">
+              <svg class="icon"><use href="#i-shield" /></svg>
+            </button>
+            <button class="icon-button" id="reader" title="Reader mode"><svg class="icon"><use href="#i-reader" /></svg></button>
+            <div class="zoom-control">
+              <button class="icon-button tiny" id="zoom-out" title="Zoom out (Ctrl+-)">−</button>
+              <button class="zoom-value" id="zoom-value" title="Reset zoom">100%</button>
+              <button class="icon-button tiny" id="zoom-in" title="Zoom in (Ctrl++)">+</button>
+            </div>
+            <button class="icon-button" id="menu" title="Menu"><svg class="icon"><use href="#i-menu" /></svg></button>
+          </div>
+
+          <div class="site-popover" id="site-popover" hidden>
+            <div class="site-popover-head">
+              <svg class="icon"><use href="#i-lock" /></svg>
+              <strong id="site-popover-host">—</strong>
+            </div>
+            <p class="hint small" id="site-popover-url">—</p>
+            <p class="hint small is-warning" id="site-warning" hidden></p>
+            <div class="site-popover-actions">
+              <button class="button small" id="site-copy">Copy link</button>
+              <a class="button small ghost" id="site-direct" target="_blank" rel="noreferrer">Open directly</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bookmarks-bar" id="bookmarks-bar" hidden></div>
+
+        <div class="progress" id="progress"><span></span></div>
+
+        <div class="content" id="content">
+          <div class="frames" id="frames"></div>
+
+          <div class="insecure-banner" id="insecure-banner" hidden>
+            <svg class="icon"><use href="#i-shield-off" /></svg>
+            <span>Not secure — <b id="insecure-host">this page</b> is loaded over plain HTTP.</span>
+            <button class="text-button" id="insecure-details" type="button">Details</button>
+            <button class="icon-button tiny" id="insecure-close" type="button" aria-label="Dismiss warning">×</button>
+          </div>
+
+          <div class="release-sheet" id="release-sheet" hidden>
+            <div class="release-sheet-card" role="dialog" aria-modal="true" aria-label="Release details">
+              <button class="icon-button release-sheet-close" id="release-sheet-close" type="button" aria-label="Close">
+                <svg class="icon"><use href="#i-close" /></svg>
+              </button>
+              <img class="release-sheet-cover" id="release-sheet-cover" alt="" hidden />
+              <h2 class="release-sheet-title" id="release-sheet-title">—</h2>
+              <p class="hint small" id="release-sheet-meta"></p>
+              <p class="release-sheet-label">Open in a launcher</p>
+              <div class="release-launchers" id="release-launchers"></div>
+              <p class="hint small">
+                The store this release came from opens its exact page; the other launchers open a search for this title.
+                Epic and Xbox cannot load inside the proxy, so those open in a new tab.
+              </p>
+            </div>
+          </div>
+
+          <section class="start" id="start">
+            <div class="start-inner">
+              <div class="start-hero">
+                <div class="clock">
+                  <div class="clock-time" id="clock-time">--:--</div>
+                  <div class="clock-date" id="clock-date"></div>
+                </div>
+                <p class="greeting" id="greeting">Welcome</p>
+              </div>
+
+              <form class="start-search" id="start-form" autocomplete="off">
+                <svg class="icon"><use href="#i-search" /></svg>
+                <input id="start-input" type="text" spellcheck="false" placeholder="Search the web or enter an address" aria-label="Search or address" />
+                <select id="start-engine" aria-label="Search engine">
+                  <option value="buffy">Buffy Search (built-in)</option>
+                  <option value="duckduckgo">DuckDuckGo</option>
+                  <option value="google">Google</option>
+                  <option value="bing">Bing</option>
+                  <option value="startpage">Startpage</option>
+                  <option value="wikipedia">Wikipedia</option>
+                </select>
+              </form>
+
+              <div class="dials-head">
+                <h3>Speed Dial</h3>
+                <button class="text-button" id="add-dial">+ Add site</button>
+              </div>
+              <div class="dials" id="dials"></div>
+
+              <form class="dial-form" id="dial-form" hidden autocomplete="off">
+                <input class="input" id="dial-title" placeholder="Name" />
+                <input class="input" id="dial-url" placeholder="example.com" />
+                <button class="button small" type="submit">Add</button>
+                <button class="button small ghost" type="button" id="dial-cancel">Cancel</button>
+              </form>
+
+              <div class="recent" id="recent"></div>
+            </div>
+          </section>
+
+          <div class="findbar" id="findbar" hidden>
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input id="find-input" placeholder="Find in page" aria-label="Find in page" />
+            <span class="find-count" id="find-count">0/0</span>
+            <button class="icon-button tiny" id="find-prev" title="Previous match"><svg class="icon"><use href="#i-chevron-up" /></svg></button>
+            <button class="icon-button tiny" id="find-next" title="Next match"><svg class="icon"><use href="#i-chevron-down" /></svg></button>
+            <button class="icon-button tiny" id="find-close" title="Close"><svg class="icon"><use href="#i-close" /></svg></button>
+          </div>
+
+          <section class="game-view" id="game-view" hidden>
+            <header class="game-head">
+              <div>
+                <strong id="game-title">Game</strong>
+                <span class="hint small" id="game-blurb"></span>
+              </div>
+              <button class="button small ghost" id="game-close" type="button">Close game</button>
+            </header>
+            <div class="game-stage" id="game-stage"></div>
+          </section>
+
+          <section class="search-view" id="search-view" hidden>
+            <div class="search-hero">
+              <span class="search-orb search-orb-a" aria-hidden="true"></span>
+              <span class="search-orb search-orb-b" aria-hidden="true"></span>
+              <svg class="search-watermark" aria-hidden="true"><use href="#i-buffy-mark" /></svg>
+
+              <header class="search-brand">
+                <svg class="search-mark" aria-hidden="true"><use href="#i-buffy-mark" /></svg>
+                <div class="search-brand-text">
+                  <h2 class="search-wordmark">Buffy<span>Search</span></h2>
+                  <p class="search-tagline">The web, without the noise.</p>
+                </div>
+                <span class="search-built">Built-in</span>
+              </header>
+
+              <form class="search-form" id="search-form" autocomplete="off">
+                <svg class="icon search-form-icon"><use href="#i-search" /></svg>
+                <input id="search-input" type="text" spellcheck="false" placeholder="Search the open web…" aria-label="Search with Buffy Search" />
+                <button class="search-submit" type="submit">Search</button>
+              </form>
+
+              <div class="search-hero-foot">
+                <span>No tracking</span>
+                <span>No ads</span>
+                <span>Six sources · one query</span>
+              </div>
+            </div>
+
+            <div class="search-body">
+              <div class="search-meta" id="search-meta"></div>
+              <div class="search-sources" id="search-sources"></div>
+              <div class="search-results" id="search-results"></div>
+            </div>
+          </section>
+
+          <div class="toast" id="toast" hidden></div>
+        </div>
+
+        <footer class="statusbar">
+          <span class="pill" id="status-pill">Ready</span>
+          <span class="status-url" id="status-url">New tab</span>
+          <span class="spacer"></span>
+          <span class="status-item" id="status-workspace">Personal</span>
+          <span class="status-item" id="status-blocked" title="Requests blocked by the shield">Shield 0</span>
+          <span class="status-item" id="status-zoom">100%</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- ============================= overlays ============================= -->
+    <div class="overlay" id="tab-search-overlay" hidden>
+      <div class="modal">
+        <div class="modal-search">
+          <svg class="icon"><use href="#i-search" /></svg>
+          <input id="tab-search-input" placeholder="Search tabs, bookmarks and history…" aria-label="Search tabs" />
+          <kbd>Esc</kbd>
+        </div>
+        <div class="modal-results" id="tab-search-results"></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="shortcuts-overlay" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Keyboard shortcuts</h2>
+          <button class="icon-button" id="shortcuts-close" aria-label="Close"><svg class="icon"><use href="#i-close" /></svg></button>
+        </div>
+        <div class="shortcut-grid" id="shortcut-grid"></div>
+      </div>
+    </div>
+
+    <div class="menu-popover" id="menu-popover" hidden>
+      <button class="menu-item" data-action="new-tab"><svg class="icon"><use href="#i-plus" /></svg>New tab<kbd>Ctrl T</kbd></button>
+      <button class="menu-item" data-action="new-private"><svg class="icon"><use href="#i-shield-off" /></svg>New private workspace</button>
+      <div class="menu-sep"></div>
+      <button class="menu-item" data-action="reader"><svg class="icon"><use href="#i-reader" /></svg>Reader mode</button>
+      <button class="menu-item" data-action="find"><svg class="icon"><use href="#i-search" /></svg>Find in page<kbd>Ctrl F</kbd></button>
+      <button class="menu-item" data-action="pip"><svg class="icon"><use href="#i-pip" /></svg>Pop out video</button>
+      <button class="menu-item" data-action="save"><svg class="icon"><use href="#i-save" /></svg>Save page</button>
+      <div class="menu-sep"></div>
+      <button class="menu-item" data-action="panel-bookmarks"><svg class="icon"><use href="#i-bookmarks" /></svg>Bookmarks</button>
+      <button class="menu-item" data-action="panel-history"><svg class="icon"><use href="#i-history" /></svg>History</button>
+      <button class="menu-item" data-action="panel-downloads"><svg class="icon"><use href="#i-download" /></svg>Downloads</button>
+      <div class="menu-sep"></div>
+      <button class="menu-item" data-action="shortcuts"><svg class="icon"><use href="#i-keyboard" /></svg>Keyboard shortcuts</button>
+      <button class="menu-item" data-action="settings"><svg class="icon"><use href="#i-settings" /></svg>Settings</button>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

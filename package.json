@@ -5,6 +5,14 @@
   "description": "Buffy Browser: a tabbed, open-source browser shell in a web page, backed by a zero-dependency Node proxy.",
   "license": "MIT",
   "author": "Buffy Browser contributors",
+  "homepage": "https://github.com/scherzerb278-lab/buffy-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scherzerb278-lab/buffy-browser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scherzerb278-lab/buffy-browser/issues"
+  },
   "keywords": [
     "browser",
     "web-proxy",
