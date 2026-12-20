@@ -1,0 +1,23 @@
+{
+  "name": "buffy-browser",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Buffy Browser: a tabbed, open-source browser shell in a web page, backed by a zero-dependency Node proxy.",
+  "license": "MIT",
+  "author": "Buffy Browser contributors",
+  "keywords": [
+    "browser",
+    "web-proxy",
+    "search-engine",
+    "youtube",
+    "tiktok",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
